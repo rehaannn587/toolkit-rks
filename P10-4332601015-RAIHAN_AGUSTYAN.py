@@ -10,37 +10,48 @@ import os.path
 # Menentukan lokasi folder program
 BASE_DIR = Path(__file__).resolve().parent
 
+# ===== Memuat data ports.txt =====
+
+def muat_ports():
+    """Membaca ports.txt. Jika berkas tidak ada, kembalikan list kosong."""
+    lokasi_ports = BASE_DIR / "ports.txt"
+
+    try:
+        with open(lokasi_ports, "r") as file:
+            return [baris.strip() for baris in file if baris.strip()]
+
+    except FileNotFoundError:
+        print("ports.txt tidak ada, mulai dengan data kosong.")
+        return []
+
 
 # ===== FUNGSI 1 - VALIDASI PORT =====
 
-def validasi_port():
-    port_valid = []
+def validasi_port(daftar_port):
+    if not daftar_port:
+        print("Belum ada port untuk dicek.")
+        return
 
-    lokasi_ports = BASE_DIR / "ports.txt"
+    port_valid = []
     lokasi_valid = BASE_DIR / "valid.txt"
 
-    try:
-        with open(lokasi_ports, "r") as file: # 
-            for baris in file:
-                try:
-                    port = int(baris.strip())
+    for teks in daftar_port:
+        try:
+            port = int(teks)
 
-                    if 1 <= port <= 65535:
-                        port_valid.append(port)
-                    else:
-                        print("Dilewati:", baris.strip())
+            if 1 <= port <= 65535:
+                port_valid.append(port)
+            else:
+                print("Dilewati:", teks)
 
-                except ValueError:
-                    print("Dilewati:", baris.strip())
+        except ValueError:
+            print("Dilewati:", teks)
 
-        with open(lokasi_valid, "w") as file:
-            for port in port_valid:
-                file.write(str(port) + "\n")
+    with open(lokasi_valid, "w") as file:
+        for port in port_valid:
+            file.write(str(port) + "\n")
 
-        print("Ditulis ke valid.txt:", port_valid)
-
-    except FileNotFoundError:
-        print("Peringatan: ports.txt tidak ditemukan!")
+    print("Ditulis ke valid.txt:", port_valid)
 
 
 # ===== FUNGSI 2 - MENAMPILKAN OS.PATH =====
@@ -63,7 +74,7 @@ def tampilkan_os_path():
 # FUNGSI HASH SHA-256
 # =====================================
 
-def hash_berkas(lokasi): # (lokasi) merupakan parameter yang berisi lokasi file.
+def hash_berkas(lokasi): # (lokasi) merupakan parameter yang berisi lokasi file
     """Menghitung hash SHA-256 dari sebuah berkas."""
 
     with open(lokasi, "rb") as file: # "rb" berarti membaca file dalam mode binary
@@ -71,6 +82,7 @@ def hash_berkas(lokasi): # (lokasi) merupakan parameter yang berisi lokasi file.
 
     return hashlib.sha256(data).hexdigest() # 'hashlib.sha256()' melakukan proses hashing
                                             # '.hexdigest()' mengubah hasil hash menjadi teks hexadecimal
+
 
 # ===== FUNGSI 3 - CEK INTEGRITAS BERKAS =====
 
@@ -103,9 +115,12 @@ def cek_integritas_berkas():
     except FileNotFoundError:
         print("Peringatan: config.txt tidak ditemukan!")
 
+
 # =====================================
 # MENU UTAMA
 # =====================================
+
+ports = muat_ports()   # data dimuat sekali saat program mulai
 
 while True:
     print("\n========== TOOLKIT RKS ==========")
@@ -115,10 +130,10 @@ while True:
     print("0. Keluar")
     print("=================================")
 
-    pilihan = input("Pilih menu: ")
+    pilihan = input("Pilih [1/2/3/0]: ")
 
     if pilihan == "1":
-        validasi_port()
+        validasi_port(ports)
 
     elif pilihan == "2":
         tampilkan_os_path()
