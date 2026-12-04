@@ -20,7 +20,7 @@ def validasi_port():
     lokasi_valid = BASE_DIR / "valid.txt"
 
     try:
-        with open(lokasi_ports, "r") as file:
+        with open(lokasi_ports, "r") as file: # 
             for baris in file:
                 try:
                     port = int(baris.strip())
@@ -63,14 +63,14 @@ def tampilkan_os_path():
 # FUNGSI HASH SHA-256
 # =====================================
 
-def hash_berkas(lokasi):
+def hash_berkas(lokasi): # (lokasi) merupakan parameter yang berisi lokasi file.
     """Menghitung hash SHA-256 dari sebuah berkas."""
 
-    with open(lokasi, "rb") as file:
-        data = file.read()
+    with open(lokasi, "rb") as file: # "rb" berarti membaca file dalam mode binary
+        data = file.read() # 'file.read()' membaca seluruh isi file
 
-    return hashlib.sha256(data).hexdigest()
-
+    return hashlib.sha256(data).hexdigest() # 'hashlib.sha256()' melakukan proses hashing
+                                            # '.hexdigest()' mengubah hasil hash menjadi teks hexadecimal
 
 # ===== FUNGSI 3 - CEK INTEGRITAS BERKAS =====
 
