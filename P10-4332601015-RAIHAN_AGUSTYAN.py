@@ -103,7 +103,6 @@ def cek_integritas_berkas():
     except FileNotFoundError:
         print("Peringatan: config.txt tidak ditemukan!")
 
-
 # =====================================
 # MENU UTAMA
 # =====================================
