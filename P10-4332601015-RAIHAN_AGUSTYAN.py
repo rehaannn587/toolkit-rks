@@ -135,10 +135,6 @@ while True:
         print("Pilihan tidak tersedia!")
 
 
-# Soal No. 2 (Opsional/Bonus) - Buat repositori toolkit-rks, lakukan minimal tiga commit dengan pesan yang jelas, lalu push ke GitHub.
-# Jawab :
-
-
 # Soal No. 3 - Cari di cheat sheet cara menangani berkas yang tidak ada, lalu terapkan saat program memuat data (ports.txt).
 # Jawab :
 
